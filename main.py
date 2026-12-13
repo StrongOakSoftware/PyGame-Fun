@@ -34,15 +34,17 @@ class Main:
                 direction = keyboard_input
 
             
-            # if direction[0] > self.WINDOW_WIDTH - self.player.width:
-            #     direction = (0, direction[1])
-            # elif direction[0] < 0:
-            #     direction = (self.WINDOW_WIDTH - self.player.width, direction[1])
+            if self.player.x > self.WINDOW_WIDTH:
+                self.player.x = 0
 
-            # if direction[1] > self.WINDOW_HEIGHT - self.player.height:
-            #     direction = (direction[0], 0)
-            # elif direction[1] < 0:
-            #     direction = (direction[0], self.WINDOW_HEIGHT - self.player.height)
+            if self.player.x < 0 - self.player.width:
+                self.player.x = self.WINDOW_WIDTH
+
+            if self.player.y > self.WINDOW_HEIGHT:
+                self.player.y = 0
+
+            if self.player.y < 0 - self.player.height:
+                self.player.y = self.WINDOW_HEIGHT
 
             self.player.move(direction[0] * self.GAME_SPEED, direction[1] * self.GAME_SPEED)
 
